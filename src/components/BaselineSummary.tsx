@@ -41,7 +41,7 @@ export function BaselineSummary({ state }: BaselineSummaryProps) {
       ? state.employment.map((job) => `${job.name} (${job.frequency})`).join(', ')
       : 'None';
 
-  const annualizedRateSum = state.employment.reduce((sum, job) => {
+  const annualisedRateSum = state.employment.reduce((sum, job) => {
     if (job.frequency === 'annual') return sum + job.rate;
     if (job.frequency === 'hourly') return sum + job.rate * job.hoursPerWeek * job.weeksPerYear;
     return sum + job.rate * job.daysPerWeek * job.weeksPerYear;
@@ -60,8 +60,8 @@ export function BaselineSummary({ state }: BaselineSummaryProps) {
           <dd>{employmentNames}</dd>
         </div>
         <div>
-          <dt>Estimated Annualized Pay</dt>
-          <dd className="num">{formatAud(annualizedRateSum)}</dd>
+          <dt>Estimated Annualised Pay</dt>
+          <dd className="num">{formatAud(annualisedRateSum)}</dd>
         </div>
         <div>
           <dt>Primary Loan (PPOR)</dt>
